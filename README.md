@@ -16,7 +16,13 @@ A soft fork of [Helix](https://helix-editor.com) which introduces Vim keybinding
 
 [Download a package](https://github.com/usagi-flow/evil-helix/releases) and extract it in `/opt`. Additionally, it's recommended to symlink it in `/usr/local/bin`:
 
-[Troubleshooting](https://github.com/helix-editor/helix/wiki/Troubleshooting)
+```sh
+cd /opt
+sudo curl -Lo helix.tar.gz https://github.com/usagi-flow/evil-helix/releases/download/release-<VERSION>/helix-<ARCH>-<OS>.tar.gz
+sudo tar -xf helix.tar.gz
+cd /usr/local/bin
+sudo ln -sv /opt/helix/hx .
+```
 
 ```sh
 	cd /opt

@@ -217,6 +217,7 @@ pub struct Document {
     pub readonly: bool,
 
     pub previous_diagnostic_ids: HashMap<LanguageServerId, String>,
+    modeline: Modeline,
 
     modeline: Modeline,
 

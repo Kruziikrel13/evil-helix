@@ -26,8 +26,7 @@ pub static BASE16_DEFAULT_THEME_DATA: LazyLock<Value> = LazyLock::new(|| {
 });
 
 pub static DEFAULT_THEME: LazyLock<Theme> = LazyLock::new(|| Theme {
-    name: "default".into(),
-    ..Theme::from(DEFAULT_THEME_DATA.clone())
+    name: "default".into(), ..Theme::from(DEFAULT_THEME_DATA.clone())
 });
 
 pub static BASE16_DEFAULT_THEME: LazyLock<Theme> = LazyLock::new(|| Theme {
@@ -461,6 +460,14 @@ impl Theme {
                 .into_iter()
                 .all(|color| !matches!(color, Some(Color::Rgb(..))))
         })
+    }
+
+    pub fn rainbow_length(&self) -> usize {
+        self.rainbow_length
+    }
+
+    pub fn get_rainbow(&self, index: usize) -> Style {
+        self.highlights[index % self.rainbow_length]
     }
 
     fn from_toml(value: Value) -> (Self, Vec<String>) {
