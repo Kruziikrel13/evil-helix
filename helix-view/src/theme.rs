@@ -314,8 +314,7 @@ fn build_theme_values(
     Vec<String>,
     Vec<Style>,
     usize,
-    Vec<String>,
-) -> (HashMap<String, Style>, Vec<String>, Vec<Style>, Vec<String>) {
+    Vec<String>) {
     let mut styles = HashMap::new();
     let mut scopes = Vec::new();
     let mut highlights = Vec::new();
@@ -498,14 +497,6 @@ impl Theme {
             ..Default::default()
         };
         (theme, load_errors)
-    }
-
-    pub fn rainbow_length(&self) -> usize {
-        self.rainbow_length
-    }
-
-    pub fn get_rainbow(&self, index: usize) -> Style {
-        self.highlights[index % self.rainbow_length]
     }
 }
 
