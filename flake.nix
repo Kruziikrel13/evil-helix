@@ -19,12 +19,6 @@
       default = self.packages.${system}.evil-helix;
       evil-helix = pkgs.callPackage ./default.nix {inherit gitRev;};
     });
-    checks = forEachSystem (system: pkgs: let
-      msrvToolchain = pkgs.pkgsBuildHost.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
-      msrvPlatform = pkgs.makeRustPlatform {
-        cargo = msrvToolchain;
-        rustc = msrvToolchain;
-      };
 
     devShells = forEachSystem (system: pkgs: {
       default = let
